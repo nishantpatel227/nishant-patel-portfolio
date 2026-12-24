@@ -10,10 +10,9 @@ function Count({ to, plus, children }: { to: number; plus?: boolean; children: s
 }
 const jobs = [
   ['Fabled Solutions', 'Full stack developer, 2020 to present', 'Joined as a WordPress developer, when the company was called PDERAS. I build plugins, themes and online stores, and lead client communication and training.'],
-  ['AagnaTech', 'Independent developer, current', 'I build sites for Edmonton businesses and look after five WordPress sites, with an AI agent handling the updates.'],
-  ['Big Surge', 'Web development', 'Led a small development team and ran SEO audits.'],
-  ['CNB Computers', 'IT', 'Computer imaging, asset tracking and warranty returns.'],
-  ['Education', 'Sheridan College, Gujarat Technological University', 'A Sheridan diploma and a B.E. in Information Technology. Claude developer certification in progress.'],
+  ['Big Surge', 'WordPress developer and system analyst', 'Led a small development team and ran SEO audits.'],
+  ['AagnaTech', 'My own showcase for client work', 'Sites I’ve built for Edmonton businesses. I also look after five WordPress sites, with an AI agent handling the updates.'],
+  ['Education', 'Sheridan College, Gujarat Technological University', 'Computer Systems Technician diploma from Sheridan, 2015 to 2016, and a B.E. in Information Technology. Claude developer certification in progress.'],
 ];
 const Jobs = () => <div className="jobs"><motion.i className="trace" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} /><ol>{jobs.map(([a, b, c], i) => <li key={a}><motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: i * .18 }} /><div><h3>{a}</h3><p className="status">{b}</p></div><p>{c}</p></li>)}</ol></div>;
 
