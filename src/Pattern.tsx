@@ -5,8 +5,9 @@ export default function Pattern({ kind = 'iso' }: { kind?: 'iso' | 'arc' }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!, host = el.parentElement!;
-    const move = (e: PointerEvent) => { const r = host.getBoundingClientRect(); el.style.setProperty('--x', `${e.clientX - r.left}px`); el.style.setProperty('--y', `${e.clientY - r.top}px`); };
-    host.addEventListener('pointermove', move); return () => host.removeEventListener('pointermove', move);
+    const io = new IntersectionObserver(([e]) => host.classList.toggle('away', !e.isIntersecting)); io.observe(host);
+    const move = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; const r = host.getBoundingClientRect(); el.style.setProperty('--x', `${e.clientX - r.left}px`); el.style.setProperty('--y', `${e.clientY - r.top}px`); };
+    host.addEventListener('pointermove', move); return () => { io.disconnect(); host.removeEventListener('pointermove', move); };
   }, []);
   return <div ref={ref} className={`pattern ${kind}`} aria-hidden="true"><i /><div className="glow"><i /></div></div>;
 }

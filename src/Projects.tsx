@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { projects, techOf, type Project } from './data';
 import Pattern from './Pattern';
 import { openStudy } from './CaseStudy';
+import Shot from './Shot';
 import { useNarrow } from './useNarrow';
 import { studies } from './studies';
 import { Logo, Tech } from './Tech';
@@ -11,8 +12,13 @@ const counts = new Map<string, number>();
 projects.forEach(p => techOf(p).forEach(t => counts.set(t, (counts.get(t) ?? 0) + 1)));
 const picks = ['MCP', 'Claude', 'Laravel', 'Vue', 'TypeScript', 'PHP', 'WordPress', 'Elementor', 'Stripe', 'MySQL', 'JavaScript', 'Python', 'SQLite', 'GitHub Actions', 'Vercel'];
 
-export function Visual({ kind }: { kind: NonNullable<Project['visual']> }) {
-  const still = useReducedMotion();
+type Kind = NonNullable<Project['visual']>;
+// Only animates while it is on screen
+export function Visual({ kind }: { kind: Kind }) {
+  const ref = useRef<HTMLDivElement>(null), seen = useInView(ref, { amount: .3 }), reduce = useReducedMotion();
+  return <div className="vis" ref={ref}><Drawing key={String(seen)} kind={kind} still={!!reduce || !seen} /></div>;
+}
+function Drawing({ kind, still }: { kind: Kind; still: boolean }) {
   const loop = (d: number) => ({ duration: d, repeat: Infinity, ease: 'easeInOut' as const });
   if (kind === 'mcp') { const show = (from: number) => ({ animate: still ? {} : { opacity: [0, 0, 1, 1, 0] }, transition: { ...loop(8), times: [0, from, from + .05, .95, 1] } }); return (
     <svg viewBox="0 0 480 300" role="img" aria-label="An assistant is asked which site needs attention, runs a tool and answers with a table">
@@ -43,16 +49,17 @@ export function Visual({ kind }: { kind: NonNullable<Project['visual']> }) {
     <div className="flip" role="img" aria-label="An invitation card turning between Gujarati and English"><motion.div animate={still ? {} : { rotateY: [0, 0, 180, 180, 360] }} transition={{ ...loop(7), times: [0, .35, .5, .85, 1] }}><b lang="gu">આમંત્રણ</b><b>Invitation</b></motion.div></div>);
 }
 
-function Card({ p, tech, wide }: { p: Project; tech: string | null; wide: boolean }) {
+function Card({ p, tech, wide, brief }: { p: Project; tech: string | null; wide: boolean; brief: boolean }) {
+  const every = techOf(p), listed = brief && every.length > 7 ? [...every].sort((a, b) => +(b === tech) - +(a === tech)).slice(0, 6) : every;
   const rx = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 }), ry = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
   const still = useReducedMotion();
   return (
     <motion.article id={`project-${p.id}`} layout={!still} className={wide ? 'card big' : 'card'} initial={{ scale: .96 }} animate={{ scale: 1 }} exit={{ scale: .94, opacity: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 26 }}
       onPointerMove={e => { if (still || e.pointerType !== 'mouse') return; const r = e.currentTarget.getBoundingClientRect(); ry.set(((e.clientX - r.left) / r.width - .5) * 9); rx.set(-((e.clientY - r.top) / r.height - .5) * 9); }}
       onPointerLeave={() => { rx.set(0); ry.set(0); }}>
-      <motion.div className="art" style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}>{p.image ? <img src={`./img/${p.image}`} alt={`${p.name} screen`} /> : <Visual kind={p.visual!} />}</motion.div>
+      <motion.div className="art" style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}>{p.image ? <Shot file={p.image} sizes="(max-width:480px) 300px, (max-width:860px) 400px, 740px" alt={`${p.name} screen`} /> : <Visual kind={p.visual!} />}</motion.div>
       <div className="info"><h3>{p.name}</h3><p className="status">{p.status}</p><p>{p.text}</p>
-        <ul className="techs">{techOf(p).map(t => <Tech key={t} name={t} on={t === tech} />)}</ul>
+        <ul className="techs">{listed.map(t => <Tech key={t} name={t} on={t === tech} />)}{listed.length < every.length && <li className="rest">and {every.length - listed.length} more</li>}</ul>
         {studies[p.id] && <button type="button" className="btn dark" onClick={() => openStudy(p.id)}>How I built it<span className="sr">: {p.name}</span></button>}
         {p.link && <a href={`https://${p.link}`} target="_blank" rel="noopener">Visit {p.link}</a>}</div>
     </motion.article>);
@@ -74,7 +81,7 @@ export default function Projects() {
         {picks.map(t => <button type="button" key={t} aria-pressed={tech === t} onClick={() => setTech(tech === t ? null : t)}><Logo name={t} />{t}<span>{counts.get(t)}</span></button>)}
       </div>
       <p className="sr" role="status">{shown.length} projects shown</p>
-      <div className="cards"><AnimatePresence mode="popLayout">{shown.map(p => <Card key={p.id} p={p} tech={tech} wide={!narrow && (p.id === 'involeaf' || shown.length === 1)} />)}</AnimatePresence></div>
+      <div className="cards"><AnimatePresence mode="popLayout">{shown.map(p => <Card key={p.id} p={p} tech={tech} brief={narrow} wide={!narrow && (p.id === 'involeaf' || shown.length === 1)} />)}</AnimatePresence></div>
       {!tech && !narrow && <button type="button" className="btn dark more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${projects.length} projects`}</button>}
       <p className="also">Also live: <a href="https://prayoshaaccounting.com" target="_blank" rel="noopener">Prayosha Accounting</a>, a site for an Edmonton accounting firm. InvoLeaf screens show demo data.</p>
     </div></section>);

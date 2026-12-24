@@ -37,19 +37,19 @@ export default function Automation() {
     const t = setTimeout(() => setStep(s => s + 1), step === 0 ? 450 : 800); return () => clearTimeout(t);
   }, [seen, still, step, n, run]);
   const start = (i: number) => { setAt(i); setStep(0); setRun(r => r + 1); };
-  const [w, h] = narrow ? [360, 640] : [1200, 400];
-  const spot = (i: number): [number, number] => narrow ? [i % 2 ? 252 : 108, 52 + i * 107] : [100 + i * 200, i % 2 ? 290 : 110];
-  const edge = (i: number) => { const [a, b] = spot(i), [c, d] = spot(i + 1); return narrow ? `M${a} ${b}C${a} ${b + 60} ${c} ${d - 60} ${c} ${d}` : `M${a} ${b}C${a + 110} ${b} ${c - 110} ${d} ${c} ${d}`; };
+  const w = 1200, h = 400;
+  const spot = (i: number): [number, number] => [100 + i * 200, i % 2 ? 290 : 110];
+  const edge = (i: number) => { const [a, b] = spot(i), [c, d] = spot(i + 1); return `M${a} ${b}C${a + 110} ${b} ${c - 110} ${d} ${c} ${d}`; };
   return (
     <section id="ai" className="band plum"><Pattern /><div className="wrap">
       <div className="demohead"><h2>AI automation that does the work</h2><p className="lead">I build AI agents, MCP servers and automated workflows. Pick one and watch it run.</p></div>
       <div className="flows" role="group" aria-label="Choose a workflow">{flows.map((x, i) => <button key={x.name} type="button" aria-pressed={i === at} onClick={() => start(i)}>{x.name}{i === at && <motion.i layoutId="flow" />}</button>)}</div>
       <div className="canvas" ref={box}>
-        <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">{f.steps.slice(1).map((_, i) => <g key={`${run}-${i}`}>
+        {!narrow && <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">{f.steps.slice(1).map((_, i) => <g key={`${run}-${i}`}>
           <path d={edge(i)} className="wire" />
           <motion.path d={edge(i)} className="live" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: shown > i + 1 || (shown === i + 1 && !still) ? 1 : 0, opacity: shown > i ? 1 : 0 }} transition={{ duration: still ? 0 : .7 }} />
-          {!still && step >= n && <circle r="6" fill="#fff"><animateMotion dur="1.8s" begin={`${i * .3}s`} repeatCount="indefinite" path={edge(i)} /></circle>}
-        </g>)}</svg>
+          {!still && seen && step >= n && <circle r="6" fill="#fff"><animateMotion dur="1.8s" begin={`${i * .3}s`} repeatCount="indefinite" path={edge(i)} /></circle>}
+        </g>)}</svg>}
         <ol>{f.steps.map(([a, b], i) => <motion.li key={`${at}-${i}`} className={shown > i ? 'step done' : shown === i ? 'step busy' : 'step'} style={{ left: `${spot(i)[0] / w * 100}%`, top: `${spot(i)[1] / h * 100}%` }}>
           <b>{a}<span aria-hidden="true">{shown > i ? '✓' : ''}</span></b>{b}</motion.li>)}</ol>
       </div>
