@@ -8,7 +8,7 @@ import { Logo } from './Tech';
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 type Item = { name: string; kind: string; run: () => void };
 const items: Item[] = [
-  { name: 'AI automation', kind: 'Section', run: () => go('ai') },
+  { name: 'AI and automation', kind: 'Section', run: () => go('ai') },
   ...['Prompt engineering', 'Claude skills', 'Code generation', 'Content and reports'].map(name => ({ name, kind: 'AI skill', run: () => document.querySelector('.ais')?.scrollIntoView({ block: 'center' }) })),
   { name: 'Projects', kind: 'Section', run: () => go('projects') },
   { name: 'About me', kind: 'Section', run: () => go('about') },
@@ -34,7 +34,7 @@ export default function Search() {
   return (<>
     <button type="button" className="find" onClick={open} aria-label="Search this site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg></button>
     <dialog ref={ref} className="search" aria-label="Search this site" onClick={e => { if (e.target === ref.current) ref.current!.close(); }}>
-      <div><input type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-activedescendant={found.length ? `hit-${at}` : undefined} aria-label="Search projects, skills and sections" placeholder="Try Laravel, Stripe or AI" autoComplete="off" autoFocus value={q} onChange={e => { setQ(e.target.value); setAt(0); }} onKeyDown={key} />
+      <div><input type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-activedescendant={found.length ? `hit-${at}` : undefined} aria-label="Search projects, skills and sections" placeholder="Try Laravel, Vue or Stripe" autoComplete="off" autoFocus value={q} onChange={e => { setQ(e.target.value); setAt(0); }} onKeyDown={key} />
         <ul id="hits" role="listbox" aria-label="Results">{found.map((i, n) => <li key={i.kind + i.name} id={`hit-${n}`} role="option" aria-selected={n === at} onPointerMove={() => setAt(n)} onClick={() => pick(i)}><Logo name={i.name} /><b>{i.name}</b><span>{i.kind}</span></li>)}</ul>
         {!found.length && <p>Nothing matches “{q}”. Try a technology or a project name.</p>}</div>
     </dialog></>);

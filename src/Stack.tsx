@@ -42,17 +42,17 @@ function Slab({ i, at, open }: { i: number; at: number; open: boolean }) {
   );
 }
 
-const roles = ['Full stack developer', 'AI automation developer', 'Laravel and Vue developer', 'WordPress developer'];
+const roles = ['Full stack developer', 'Laravel and Vue developer', 'WordPress developer', 'PHP and TypeScript developer'];
 function Roles() {
   const ref = useRef<HTMLParagraphElement>(null), seen = useInView(ref), still = useReducedMotion(), [i, setI] = useState(0);
   useEffect(() => { if (still || !seen) return; const t = setInterval(() => setI(n => (n + 1) % roles.length), 2800); return () => clearInterval(t); }, [still, seen]);
-  return <p className="role" ref={ref}><span className="sr">Full stack and AI automation developer</span><span aria-hidden="true"><AnimatePresence mode="popLayout" initial={false}><motion.span key={i} initial={{ y: '105%' }} animate={{ y: 0 }} exit={{ y: '-105%' }} transition={{ type: 'spring', stiffness: 170, damping: 22 }}>{still ? 'Full stack and AI developer' : roles[i]}</motion.span></AnimatePresence></span></p>;
+  return <p className="role" ref={ref}><span className="sr">Full stack developer</span><span aria-hidden="true"><AnimatePresence mode="popLayout" initial={false}><motion.span key={i} initial={{ y: '105%' }} animate={{ y: 0 }} exit={{ y: '-105%' }} transition={{ type: 'spring', stiffness: 170, damping: 22 }}>{still ? roles[0] : roles[i]}</motion.span></AnimatePresence></span></p>;
 }
 
 const Intro = () => (<>
   <h1>Nishant Patel</h1><Roles />
-  <p className="lead">I build complete web apps, and the AI agents and automations that take care of the repeat work. About 7 years on the web, based in Edmonton.</p>
-  <div className="row"><a className="btn" href="#ai">See my AI work</a><a className="btn line" href="#projects">Projects</a></div>
+  <p className="lead">I design, code and launch web apps and WordPress sites, from the database to the screen. About 7 years on the web, based in Edmonton.</p>
+  <div className="row"><a className="btn" href="#projects">See my projects</a><a className="btn line" href="#contact">Contact me</a></div>
 </>);
 
 export default function Stack() {

@@ -3,7 +3,7 @@ import Pattern from './Pattern';
 import { Logo } from './Tech';
 const rows = [
   ['Laravel', 'Vue', 'TypeScript', 'PHP', 'WordPress', 'Tailwind CSS', 'MySQL', 'Stripe', 'Inertia', 'JavaScript', 'React'],
-  ['Claude', 'Python', 'MCP', 'GitHub Actions', 'Elementor', 'Vite', 'Claude Code', 'SQLite', 'Shopify', 'Vitest', 'Vercel', 'Git', 'Apps Script'],
+  ['Python', 'GitHub Actions', 'Claude', 'MCP', 'Elementor', 'Vite', 'Claude Code', 'SQLite', 'Shopify', 'Vitest', 'Vercel', 'Git', 'Apps Script'],
 ];
 export default function Marquee() {
   const [paused, setPaused] = useState(false);

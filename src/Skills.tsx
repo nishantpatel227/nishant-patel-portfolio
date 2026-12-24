@@ -24,19 +24,19 @@ const keys: [string, string][] = [
   ['HTML', 'Pages built phone first.'],
   ['CSS', 'Layout, motion and the 3D on this page.'],
   ['React', 'This site.'],
-  ['Claude', 'Runs my website care agent and helps with daily development. Certification in progress.'],
-  ['MCP', 'My WordPress care server gives an assistant tools to check sites and write reports.'],
+  ['Claude', 'Helps with drafts, tests and routine website care. Certification in progress.'],
+  ['MCP', 'I built a TypeScript server that lets an assistant check WordPress sites.'],
   ['Vercel', 'Hosts the wedding invitation and deploys each change.'],
   ['Apps Script', 'Saves invitation replies to a Google Sheet.'],
   ['Shopify', 'Online stores.'],
 ];
 const groups: [string, string[]][] = [
-  ['AI', ['Prompt engineering', 'Claude', 'Claude Code', 'Claude skills', 'Code generation', 'Content generation', 'AI agents', 'MCP']],
   ['Front end', ['Vue', 'React', 'TypeScript', 'JavaScript', 'Inertia', 'Tailwind CSS', 'HTML', 'CSS']],
   ['Back end', ['Laravel', 'PHP', 'Python', 'Apps Script']],
   ['Data and payments', ['MySQL', 'SQLite', 'SQL', 'Stripe']],
   ['Sites and stores', ['WordPress', 'Elementor', 'ACF Pro', 'Shopify', 'SEO and SEM']],
   ['Testing and delivery', ['Pest', 'Playwright', 'Vitest', 'Git', 'GitHub Actions', 'Vercel']],
+  ['AI', ['Prompt engineering', 'Claude', 'Claude Code', 'Claude skills', 'Code generation', 'Content generation', 'AI agents', 'MCP']],
   ['IT support', ['Windows', 'Active Directory', 'SCCM', 'Microsoft 365', 'ITSM ticketing']],
 ];
 

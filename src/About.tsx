@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import Pattern from './Pattern';
+import { logoBox, logoN, logoP } from './logo';
 import Skills from './Skills';
 
 function Count({ to, plus, children }: { to: number; plus?: boolean; children: string }) {
@@ -11,7 +12,7 @@ function Count({ to, plus, children }: { to: number; plus?: boolean; children: s
 const jobs = [
   ['Fabled Solutions', 'Full stack developer, 2020 to present', 'Joined as a WordPress developer, when the company was called PDERAS. I build plugins, themes and online stores, and lead client communication and training.'],
   ['Big Surge', 'WordPress developer and system analyst', 'Led a small development team and ran SEO audits.'],
-  ['AagnaTech', 'My own showcase for client work', 'Sites I’ve built for Edmonton businesses. I also look after five WordPress sites, with an AI agent handling the updates.'],
+  ['AagnaTech', 'My own showcase for client work', 'Sites I’ve built for Edmonton businesses. I also look after five WordPress sites.'],
   ['Education', 'Sheridan College, Gujarat Technological University', 'Computer Systems Technician diploma from Sheridan, 2015 to 2016, and a B.E. in Information Technology. Claude developer certification in progress.'],
 ];
 const Jobs = () => <div className="jobs"><motion.i className="trace" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} /><ol>{jobs.map(([a, b, c], i) => <li key={a}><motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: i * .18 }} /><div><h3>{a}</h3><p className="status">{b}</p></div><p>{c}</p></li>)}</ol></div>;
@@ -24,9 +25,9 @@ export default function About() {
   useEffect(() => { const f = (e: Event) => setTab((e as CustomEvent<number>).detail); addEventListener('tab', f); return () => removeEventListener('tab', f); }, []);
   return (
     <section id="about" className="band plum" ref={ref}><Pattern /><div className="wrap">
-      <div className="about"><div><h2>About me</h2><p className="story">I started in WordPress and grew into full stack work. Now I take projects from planning to launch, talk with clients directly, and build AI agents that handle the repeat work.</p></div>
+      <div className="about"><div><h2>About me</h2><p className="story">I started in WordPress and grew into full stack work. I plan, code and launch projects, and talk with clients directly. AI saves me time on routine work, but the design, the code and the decisions are mine.</p></div>
         <div className="solid" aria-hidden="true"><motion.div style={{ rotateY: still ? -28 : turn, rotateX: -8 }}>
-          {Array.from({ length: 12 }, (_, i) => { const face = i === 11 || i === 0; return <svg key={i} viewBox="0 0 104 100" style={{ transform: `translateZ(${(i - 6) * 3}px)` }}><path d="M8 8H22L46 58V8H60V92H46L22 42V92H8Z" fill={face ? '#fff' : '#8f897c'} /><path d="M66 8H70A25 25 0 0 1 70 58H66V44H70A11 11 0 0 0 70 22H66Z" fill={face ? '#f0a80f' : '#a87300'} /></svg>; })}
+          {Array.from({ length: 12 }, (_, i) => { const face = i === 11 || i === 0; return <svg key={i} viewBox={logoBox} fill="none" strokeWidth="15" style={{ transform: `translateZ(${(i - 6) * 3}px)` }}><path d={logoN} stroke={face ? '#fff' : '#8f897c'} /><path d={logoP} stroke={face ? '#f0a80f' : '#a87300'} /></svg>; })}
         </motion.div></div>
         <div className="counts"><Count to={7}>years or so on the web</Count><Count to={30} plus>website projects</Count><Count to={50} plus>clients supported</Count></div></div>
       <div className="flows" role="group" aria-label="Show skills or experience">{tabs.map((t, i) => <button key={t} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}>{t}{tab === i && <motion.i layoutId="tab" />}</button>)}</div>

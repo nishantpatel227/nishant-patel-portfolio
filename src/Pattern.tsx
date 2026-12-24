@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-// Moving background: an isometric grid (same angle as the 3D stack) or arcs cut from the P in the logo.
+// Moving background: an isometric grid (same angle as the 3D stack) or arcs like the bowl of the p in the logo.
 // A brighter copy of the grid follows the mouse.
 export default function Pattern({ kind = 'iso' }: { kind?: 'iso' | 'arc' }) {
   const ref = useRef<HTMLDivElement>(null);

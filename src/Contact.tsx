@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import Pattern from './Pattern';
 const mail = 'nishantpatel121@gmail.com';
 const asks: [string, string, string][] = [
-  ['I’m hiring', 'A role you may like', 'Hi Nishant,\n\nI saw your portfolio and I’m hiring for a role that fits your full stack and AI work. Are you free for a call this week?'],
+  ['I’m hiring', 'A role you may like', 'Hi Nishant,\n\nI saw your portfolio and I’m hiring for a role that fits your full stack experience. Are you free for a call this week?'],
   ['I need a web app', 'A web app project', 'Hi Nishant,\n\nI saw your portfolio and I need a web app for my business. Can we talk about what it should do and how long it would take?'],
   ['I want to automate work', 'Automating some work', 'Hi Nishant,\n\nMy team repeats the same work every week and I’d like to automate it. Can we go through it together?'],
   ['My website needs care', 'Website care', 'Hi Nishant,\n\nMy website needs updates and regular care. Can you take a look and tell me what it needs?'],

@@ -11,7 +11,7 @@ import { Logo, Tech } from './Tech';
 const counts = new Map<string, number>();
 projects.forEach(p => techOf(p).forEach(t => counts.set(t, (counts.get(t) ?? 0) + 1)));
 // One line of filters. Search still finds every other technology.
-const picks = ['MCP', 'Claude', 'Laravel', 'Vue', 'TypeScript', 'WordPress', 'Stripe', 'Python'];
+const picks = ['Laravel', 'Vue', 'TypeScript', 'PHP', 'WordPress', 'Stripe', 'Python', 'MCP'];
 
 type Kind = NonNullable<Project['visual']>;
 // Only animates while it is on screen

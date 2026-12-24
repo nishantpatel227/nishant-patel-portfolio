@@ -15,7 +15,7 @@ export const studies: Record<string, Study> = {
   care: {
     need: 'WordPress, its plugins and PHP go out of date, and old versions carry known security holes.',
     hard: 'An update can break a live site. Doing them all at once is fast, but then nobody knows which one caused the problem.',
-    how: 'The agent backs up first, then updates one site at a time and checks that it still loads after each step. It scans again at the end and writes a report for each client. Licences and decisions come to me.',
+    how: 'I set the order: back up first, then update one site at a time and check that it still loads after each step. An AI agent runs those steps, scans again at the end and drafts a report for each client. Licences and decisions come to me.',
     result: 'The 14 December run finished with no known vulnerabilities left, and one item for me to handle.',
     facts: [['37', 'updates applied'], ['0', 'known vulnerabilities left'], ['3', 'client reports written']] },
   portal: {
