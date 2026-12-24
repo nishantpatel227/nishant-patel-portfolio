@@ -7,6 +7,7 @@ import Automation from './Automation';
 import CaseStudy from './CaseStudy';
 import Contact from './Contact';
 import Search from './Search';
+import { Logo } from './Tech';
 
 
 function Mark() {
@@ -30,6 +31,6 @@ export default function App() {
         <Stack /><Automation /><Projects /><About /><Contact />
       </main>
       <CaseStudy />
-      <footer><div className="wrap"><span>Nishant Patel, Edmonton, Alberta</span></div></footer>
+      <footer><div className="wrap"><span>Nishant Patel, Edmonton, Alberta</span><a href="https://github.com/nishantpatel227/nishant-patel-portfolio" target="_blank" rel="noopener"><Logo name="GitHub" />This site’s code on GitHub</a></div></footer>
     </MotionConfig>);
 }

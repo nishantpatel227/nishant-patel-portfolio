@@ -3,7 +3,7 @@ import { projects, techOf } from './data';
 import { studies } from './studies';
 import Demo from './Demo';
 import Shot from './Shot';
-import { Tech } from './Tech';
+import { Logo, Tech } from './Tech';
 import { Visual } from './Projects';
 const order = projects.filter(p => studies[p.id]);
 export const openStudy = (id: string) => dispatchEvent(new CustomEvent('study', { detail: id }));
@@ -23,7 +23,7 @@ export default function CaseStudy() {
         <dl className="why"><div><dt>The need</dt><dd>{s.need}</dd></div><div className="hard"><dt>The hard part</dt><dd>{s.hard}</dd></div><div><dt>How I solved it</dt><dd>{s.how}</dd></div><div><dt>Where it stands</dt><dd>{s.result}</dd></div></dl>
         {p.id === 'involeaf' && <Demo />}
         <ul className="techs">{techOf(p).map(t => <Tech key={t} name={t} />)}</ul>
-        <footer><button type="button" className="btn" onClick={() => setId(next.id)}>Next: {next.name}</button></footer>
+        <footer>{p.repo && <a className="btn dark" href={`https://github.com/${p.repo}`} target="_blank" rel="noopener"><Logo name="GitHub" />See the code on GitHub</a>}<button type="button" className="btn" onClick={() => setId(next.id)}>Next: {next.name}</button></footer>
       </div>}
     </dialog>);
 }

@@ -61,8 +61,8 @@ function Card({ p, tech }: { p: Project; tech: string | null }) {
       <motion.div className="art" style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}>{p.image ? <Shot file={p.image} sizes="(max-width:480px) 300px, 400px" alt={`${p.name} screen`} /> : <Visual kind={p.visual!} />}</motion.div>
       <div className="info"><h3>{p.name}</h3><p className="status">{p.status}</p><p>{p.text}</p>
         <ul className="techs">{listed.map(t => <Tech key={t} name={t} on={t === tech} />)}{listed.length < every.length && <li className="rest">and {every.length - listed.length} more</li>}</ul>
-        {studies[p.id] && <button type="button" className="btn dark" onClick={() => openStudy(p.id)}>How I built it<span className="sr">: {p.name}</span></button>}
-        {p.link && <a href={`https://${p.link}`} target="_blank" rel="noopener">Visit {p.link}</a>}</div>
+        <div className="acts">{studies[p.id] && <button type="button" className="btn dark" onClick={() => openStudy(p.id)}>How I built it<span className="sr">: {p.name}</span></button>}
+        {p.link && <a href={`https://${p.link}`} target="_blank" rel="noopener">Visit {p.link}</a>}{p.repo && <a href={`https://github.com/${p.repo}`} target="_blank" rel="noopener"><Logo name="GitHub" />Code<span className="sr"> for {p.name} on GitHub</span></a>}</div></div>
     </motion.article>);
 }
 

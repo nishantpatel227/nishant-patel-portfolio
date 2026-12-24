@@ -1,11 +1,11 @@
 import {
-  siClaude, siClaudecode, siCss, siGit, siNodedotjs, siHtml5, siModelcontextprotocol, siReact, siShopify, siElementor, siGithubactions, siGoogleappsscript, siGooglesheets, siHostinger, siInertia, siJavascript, siLaravel, siMysql, siPhp, siPwa, siPython, siSqlite, siStripe, siSwift, siTailwindcss, siTypescript, siVercel, siVite, siVitest, siVuedotjs, siWordpress,
+  siClaude, siClaudecode, siCss, siGit, siGithub, siNodedotjs, siHtml5, siModelcontextprotocol, siReact, siShopify, siElementor, siGithubactions, siGoogleappsscript, siGooglesheets, siHostinger, siInertia, siJavascript, siLaravel, siMysql, siPhp, siPwa, siPython, siSqlite, siStripe, siSwift, siTailwindcss, siTypescript, siVercel, siVite, siVitest, siVuedotjs, siWordpress,
 } from 'simple-icons';
 
 type Icon = { path: string };
 // Technology name -> simple-icons export. Names without an icon show as text only.
 const icons: Record<string, Icon> = {
-  'Node.js': siNodedotjs, Claude: siClaude, 'Claude Code': siClaudecode, CSS: siCss, Git: siGit, HTML: siHtml5, MCP: siModelcontextprotocol, React: siReact, Shopify: siShopify,
+  GitHub: siGithub, 'Node.js': siNodedotjs, Claude: siClaude, 'Claude Code': siClaudecode, CSS: siCss, Git: siGit, HTML: siHtml5, MCP: siModelcontextprotocol, React: siReact, Shopify: siShopify,
   Vue: siVuedotjs, TypeScript: siTypescript, 'Tailwind CSS': siTailwindcss, Inertia: siInertia, Laravel: siLaravel, PHP: siPhp,
   Stripe: siStripe, MySQL: siMysql, 'GitHub Actions': siGithubactions, WordPress: siWordpress, Elementor: siElementor,
   JavaScript: siJavascript, Python: siPython, SQLite: siSqlite, Swift: siSwift, Vercel: siVercel, 'Apps Script': siGoogleappsscript,
@@ -15,7 +15,7 @@ export const iconFor = (name: string) => icons[name] as Icon | undefined;
 
 export type Part = 'AI' | 'Front end' | 'Back end' | 'Data' | 'Services' | 'Testing' | 'Delivery';
 export interface Project {
-  id: string; name: string; text: string; image?: string; visual?: 'journey' | 'scan' | 'language' | 'agent' | 'mcp'; link?: string; status: string;
+  id: string; name: string; text: string; image?: string; visual?: 'journey' | 'scan' | 'language' | 'agent' | 'mcp'; link?: string; repo?: string; status: string;
   stack: [Part, string[]][];
 }
 
@@ -23,7 +23,7 @@ export const projects: Project[] = [
   { id: 'involeaf', name: 'InvoLeaf', status: 'My product, version 1.0', image: 'involeaf-editor.webp',
     text: 'Invoicing for freelancers and small Canadian businesses, with sales taxes, a client portal and recurring billing.',
     stack: [['Front end', ['Vue', 'TypeScript', 'Inertia', 'Tailwind CSS', 'Vite']], ['Back end', ['Laravel', 'PHP']], ['Data', ['MySQL']], ['Services', ['Stripe']], ['Testing', ['Pest', 'Playwright', 'Vitest']], ['Delivery', ['GitHub Actions', 'Hostinger']], ['AI', ['Claude Code']]] },
-  { id: 'mcp', name: 'WordPress care MCP server', status: 'Built December 2026', visual: 'mcp',
+  { id: 'mcp', name: 'WordPress care MCP server', status: 'Built December 2026', visual: 'mcp', repo: 'nishantpatel227/wordpress-care-mcp',
     text: 'Lets an AI assistant check WordPress sites, compare them and write a report a client can read. It needs no password and changes nothing.',
     stack: [['AI', ['MCP', 'Claude Code']], ['Back end', ['TypeScript', 'Node.js']]] },
   { id: 'care', name: 'AI website care', status: 'In use on the sites I manage', visual: 'agent',
