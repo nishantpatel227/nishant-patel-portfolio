@@ -21,7 +21,7 @@ export interface Project {
 
 export const projects: Project[] = [
   { id: 'involeaf', name: 'InvoLeaf', status: 'My product, version 1.0', image: 'involeaf-editor.webp',
-    text: 'Invoicing for freelancers and small Canadian businesses. Invoices, estimates, Canadian sales taxes, a client portal, recurring billing and team roles.',
+    text: 'Invoicing for freelancers and small Canadian businesses, with sales taxes, a client portal and recurring billing.',
     stack: [['Front end', ['Vue', 'TypeScript', 'Inertia', 'Tailwind CSS', 'Vite']], ['Back end', ['Laravel', 'PHP']], ['Data', ['MySQL']], ['Services', ['Stripe']], ['Testing', ['Pest', 'Playwright', 'Vitest']], ['Delivery', ['GitHub Actions', 'Hostinger']], ['AI', ['Claude Code']]] },
   { id: 'mcp', name: 'WordPress care MCP server', status: 'Built December 2026', visual: 'mcp',
     text: 'Lets an AI assistant check WordPress sites, compare them and write a report a client can read. It needs no password and changes nothing.',
