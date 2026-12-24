@@ -10,7 +10,7 @@ npm run dev      # local preview
 npm run build    # finished site goes to dist/
 ```
 
-Upload the contents of `dist/` to any web host.
+Every push to `main` builds the site and puts it on GitHub Pages: https://nishantpatel227.github.io/nishant-patel-portfolio/
 
 ## Where things are
 
