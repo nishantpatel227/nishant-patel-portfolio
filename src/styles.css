@@ -94,7 +94,7 @@ footer{padding:26px max(5vw,16px)}footer .wrap{display:flex;flex-wrap:wrap;justi
 @media(prefers-reduced-motion:reduce){.pattern i,.reel,.live button{animation:none!important}.reel{width:auto}.reel ul{flex-wrap:wrap;justify-content:center;row-gap:16px}.reel ul+ul,.marquee button{display:none}}
 @media(min-width:861px) and (max-width:1240px){.board{zoom:.72}}
 /* Hero roles */
-.role{font-weight:800;font-size:clamp(25px,3.1vw,46px);line-height:1.15;letter-spacing:-.025em;color:var(--accent);margin-top:10px}.role>span:last-child{display:block;position:relative;overflow:hidden;height:1.2em}.role>span:last-child>span{display:block;white-space:nowrap}
+.role{font-weight:800;font-size:clamp(25px,3.1vw,46px);line-height:1.15;letter-spacing:-.025em;color:var(--accent);margin-top:10px}.role{container-type:inline-size}.role>span:last-child{display:block;position:relative;overflow:hidden;height:1.2em;font-size:min(1em,7cqw)}.role>span:last-child>span{display:block;white-space:nowrap}
 .scene h1{font-size:clamp(46px,6.6vw,100px)}
 /* AI workflows */
 .flows{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:48px;border-bottom:2px solid #45413a}.flows button{position:relative;min-height:52px;padding:0;border:0;background:none;font-weight:750;font-size:19px;color:#cfcac0}.flows button:hover,.flows button[aria-pressed=true]{color:#fff}.flows i{position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--accent)}
