@@ -27,7 +27,7 @@ export default function About() {
     <section id="about" className="band plum" ref={ref}><Pattern /><div className="wrap">
       <div className="about"><div><h2>About me</h2><p className="story">I started in WordPress and grew into full stack work. I plan, code and launch projects, and talk with clients directly. AI saves me time on routine work, but the design, the code and the decisions are mine.</p></div>
         <div className="solid" aria-hidden="true"><motion.div style={{ rotateY: still ? -28 : turn, rotateX: -8 }}>
-          {Array.from({ length: 12 }, (_, i) => { const face = i === 11 || i === 0; return <svg key={i} viewBox={logoBox} fill="none" strokeWidth="15" style={{ transform: `translateZ(${(i - 6) * 3}px)` }}><path d={logoN} stroke={face ? '#fff' : '#8f897c'} /><path d={logoP} stroke={face ? '#f0a80f' : '#a87300'} /></svg>; })}
+          {Array.from({ length: 12 }, (_, i) => { const face = i === 11 || i === 0; return <svg key={i} viewBox={logoBox} fill="none" strokeWidth="15" style={{ transform: `translateZ(${(i - 6) * 3}px)` }}><path d={logoN} stroke={face ? '#fff' : '#8f897c'} /><path d={logoP} stroke={face ? 'var(--accent)' : 'var(--accent-deep)'} /></svg>; })}
         </motion.div></div>
         <div className="counts"><Count to={7}>years or so on the web</Count><Count to={30} plus>website projects</Count><Count to={50} plus>clients supported</Count></div></div>
       <div className="flows" role="group" aria-label="Show skills or experience">{tabs.map((t, i) => <button key={t} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}>{t}{tab === i && <motion.i layoutId="tab" />}</button>)}</div>

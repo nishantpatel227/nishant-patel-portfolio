@@ -26,7 +26,7 @@ export default function Demo() {
   }
   const changed = sent !== amount;
   return (
-    <section id="demo" className="band gold"><Pattern kind="arc" /><div className="wrap">
+    <section id="demo" className="band soft"><Pattern kind="arc" /><div className="wrap">
       <div className="demohead"><h2>Try to fake a payment</h2><p className="lead">Turn on tampering and send it. The app checks the message’s signature, just as InvoLeaf does with Stripe. The check is real and runs in your browser. No money moves.</p></div>
       <div className={`track ${state}`} ref={scope}>
         <div className="node"><b>Stripe</b><span>signs the message</span></div>

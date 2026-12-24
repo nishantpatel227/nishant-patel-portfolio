@@ -15,7 +15,7 @@ function Mark() {
   const from = useReducedMotion() ? false : { pathLength: 0 };
   return <svg viewBox={logoBox} aria-hidden="true" fill="none" strokeWidth="15">
     <motion.path d={logoN} stroke="#fff" initial={from} animate={{ pathLength: 1 }} transition={{ duration: .6, ease: 'easeOut' }} />
-    <motion.path d={logoP} stroke="#f0a80f" initial={from} animate={{ pathLength: 1 }} transition={{ duration: .7, ease: 'easeOut', delay: .35 }} /></svg>;
+    <motion.path d={logoP} stroke="var(--accent)" initial={from} animate={{ pathLength: 1 }} transition={{ duration: .7, ease: 'easeOut', delay: .35 }} /></svg>;
 }
 
 const links = [['projects', 'Projects'], ['about', 'About'], ['ai', 'AI'], ['contact', 'Contact']];
